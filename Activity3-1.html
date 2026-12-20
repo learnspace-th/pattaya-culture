@@ -394,6 +394,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         display: inline-block;
         transform: scaleX(-1)
     }
+    .final-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin-top:12px}
+    .final-actions .primary{margin:0}
+    .menu-return{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#125f50;background:#e6f5eb;border:2px solid #24745f;border-radius:14px;padding:12px 18px;box-shadow:0 4px #185943;font:inherit}
+    .menu-return:hover{transform:translateY(-2px);background:#d3efdf}
+    .menu-return:focus-visible{outline:4px solid #276b88;outline-offset:3px}
+    @media(max-width:650px){.final-actions>*{width:100%}}
 </style>
 <header><b>⚑ &nbsp;เมืองพัทยา</b><span id="count">ดวงแก้ว 0 / 4</span></header>
 <main>
@@ -453,8 +459,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         t[3].forEach((label, i) => { const b = document.createElement('button'); b.textContent = label; box.append(b); b.onclick = () => { const target = t[4], multi = Array.isArray(target), ok = multi ? (t[6] === 'basket' ? target.includes(i) : target[selected.length] === i) : target === i; if (!ok) { note.textContent = 'ลองอีกครั้งนะ • ' + t[5]; return } selected.push(i); b.className = 'picked'; b.textContent = '✓ ' + label; b.disabled = true; if (multi && selected.length < target.length) { note.textContent = selected.map(j => t[3][j]).join(t[6] === 'basket' ? ' + ' : ' → '); return } box.querySelectorAll('button').forEach(x => x.disabled = true); note.textContent = 'สำเร็จแล้ว! ' + (multi ? selected.map(j => t[3][j]).join(t[6] === 'basket' ? ' + ' : ' → ') : label); action(step === 0 ? 'เดินทางต่อ →' : 'รับดวงแก้ว ✦', () => { if (step === 0) { step++; task() } else { earned = stage + 1; reward() } }) } })
     }
     const lessons = ['เราจำเส้นทางจากแหลมบาลีฮาย ผ่านเมืองพัทยา ไปถึงโรงเจได้แล้ว', 'ความเมตตาเริ่มได้ด้วยจานใบเดียวที่เราหยิบให้เพื่อน', 'ผู้ถือศีลกินเจมีจุดมุ่งหมายสามอย่าง คือ ดูแลสุขภาพ ฝึกเมตตา และเว้นกรรม', 'น้องปอได้พักกินข้าว เพื่อนได้อิ่มด้วย การทำดีครั้งเดียวดูแลได้ทั้งกายและใจ'];
-    function reward() { const s = stages[stage]; frame(s.icon); show('<div class="prize" aria-hidden="true">🔮</div><div class="kicker">ได้รับดวงแก้วที่ ' + earned + '</div><h2>' + s.gem + '</h2><p>' + lessons[stage] + '</p>'); action(stage === 3 ? 'ชูธงเจปิดภารกิจ ⚑' : 'ไปด่านถัดไป · ' + stages[stage + 1].name + ' →', () => { if (stage === 3) { finish() } else { stage++; step = 0; task() } }) }
-    function finish() { frame('✨🐟'); show('<div class="kicker">ดวงแก้วแห่งศีลและเมตตาครบทั้ง 4 ดวง</div><h2>ผู้พิทักษ์ธงเจแห่งเมืองพัทยา</h2><p>น้องปอชูธงเหลืองขึ้นกลางลาน คุณปู่ยิ้มแล้วถามว่า “พรุ่งนี้ ถึงเก็บธงแล้ว หลานยังจะทำอะไรให้ใครได้บ้างลูก?”</p><p class="speech">ลองเล่าให้เพื่อนฟังหนึ่งอย่างที่หนูจะทำเพื่อดูแลตัวเองหรือแสดงความเมตตา</p><p class="small">เรียบเรียงจากเอกสาร “ประเพณีกินเจ” ที่ใช้ประกอบบทเรียน</p>'); action('เริ่มผจญภัยอีกครั้ง', home) }
+    function addMenuReturn() {
+        const group = document.createElement('div');
+        group.className = 'final-actions';
+        const link = document.createElement('a');
+        link.className = 'menu-return';
+        link.textContent = 'กลับเมนูกิจกรรม';
+        link.href = 'https://pattaya-culture.vercel.app/pattayakrusea3-1.html';
+        group.append(panel.lastElementChild, link);
+        panel.append(group);
+    }
+    function reward() { const s = stages[stage]; frame(s.icon); show('<div class="prize" aria-hidden="true">🔮</div><div class="kicker">ได้รับดวงแก้วที่ ' + earned + '</div><h2>' + s.gem + '</h2><p>' + lessons[stage] + '</p>'); action(stage === 3 ? 'ชูธงเจ รับตำแหน่งผู้พิทักษ์! ⚑' : 'ไปด่านถัดไป · ' + stages[stage + 1].name + ' →', () => { if (stage === 3) { finish() } else { stage++; step = 0; task() } }); if (stage === 3) addMenuReturn() }
+    function finish() { frame('✨🐟'); show('<div class="kicker">ดวงแก้วแห่งศีลและเมตตาครบทั้ง 4 ดวง</div><h2>ผู้พิทักษ์ธงเจแห่งเมืองพัทยา</h2><p>น้องปอชูธงเหลืองขึ้นกลางลาน คุณปู่ยิ้มแล้วถามว่า “พรุ่งนี้ ถึงเก็บธงแล้ว หลานยังจะทำอะไรให้ใครได้บ้างลูก?”</p><p class="speech">ลองเล่าให้เพื่อนฟังหนึ่งอย่างที่หนูจะทำเพื่อดูแลตัวเองหรือแสดงความเมตตา</p><p class="small">เรียบเรียงจากเอกสาร “ประเพณีกินเจ” ที่ใช้ประกอบบทเรียน</p>'); action('เริ่มผจญภัยอีกครั้ง', home); addMenuReturn() }
     home();
 </script>
 
