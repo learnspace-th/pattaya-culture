@@ -42,13 +42,13 @@ article{min-width:0}article button{min-height:44px}dialog{font-family:inherit}
 <main>
 <header><strong>แผนการเรียนรู้ที่ 11</strong><h1>สืบค้นประเพณี</h1><p>กล่องปริศนากองข้าว ไขเรื่องเล่าชาวนาเกลือ</p></header>
 <section aria-label="เลือกกิจกรรม">
-<article><span>กิจกรรมที่ 1</span><img class="art" src="./assets/11-Act1-กล่องปริศนาส่งถึงเรา%20.webp" alt="ปู่กับหลานพบภาพเก่าในกล่อง">
+<article><span>กิจกรรมที่ 1</span><img class="art" src="assets/11-Act1.webp" alt="ปู่กับหลานพบภาพเก่าในกล่อง">
 <h2>กล่องปริศนาส่งถึงเรา</h2><p>สะท้อนให้เห็นถึงวิถีชีวิต ชุมชน<br>พิธีกรรมท้องถิ่น การเชื่อมโยงกับ<br>ประสบการณ์เดิมของผู้เรียน</p><button>เริ่มภารกิจ →</button></article>
-<article><span>กิจกรรมที่ 2</span><img class="art" src="./assets/11-Act1-ภาพเทศกาลยามเย็นในกรอบ.webp" alt="ปู่กับหลานนำเสนอหลักฐานภาพถ่าย">
+<article><span>กิจกรรมที่ 2</span><img class="art" src="assets/11-Act2.webp" alt="ปู่กับหลานนำเสนอหลักฐานภาพถ่าย">
 <h2>ห้องเก็บหลักฐานชุมชนนาเกลือ</h2><p>เรียนรู้ประวัติศาสตร์ วัฒนธรรม วิถี<br>ชีวิต พิธีบวงสรวง เครื่องเซ่นสังเวย<br>และความสามัคคีผ่านพิธีกรรม</p><button>เริ่มภารกิจ →</button></article>
-<article><span>กิจกรรมที่ 3</span><img class="art" src="./assets/11-Act1-หลานชายกับคุณปู่สืบเบาะแสในห้องเรียน.webp" alt="ปู่กับหลานเชื่อมโยงหลักฐานบนกระดาน">
+<article><span>กิจกรรมที่ 3</span><img class="art" src="assets/11-Act3.webp" alt="ปู่กับหลานเชื่อมโยงหลักฐานบนกระดาน">
 <h2>ไขความจริงกองข้าว</h2><p>วิเคราะห์เรื่องเล่า ภาพถ่าย ประเพณี<br>กองข้าวผ่านบัตรปริศนา 4 ใบ ร่วมกัน<br>ตรวจข้อความ เลือกภาพ สรุปข้อเท็จจริง</p><button>เริ่มภารกิจ →</button></article>
-<article><span>กิจกรรมที่ 4</span><img class="art" src="./assets/11-Act1-หลานกับคุณตาเปิดหีบมหัศจรรย์ริมทะเล.webp" alt="ปู่กับหลานเปิดกล่องพบสำรับอาหาร">
+<article><span>กิจกรรมที่ 4</span><img class="art" src="assets/11-Act4.webp" alt="ปู่กับหลานเปิดกล่องพบสำรับอาหาร">
 <h2>ปิดคดีปริศนา เปิดเรื่องเล่าชุมชน</h2><p>ฝึกตรวจสอบข้อมูล วิเคราะห์<br>หลักฐาน และสรุปข้อค้นพบเกี่ยวกับ<br>ประเพณีกองข้าว</p><button>เริ่มภารกิจ →</button></article>
 </section>
 <footer><a href="pattayakrusea4.html#video">← กลับหน้าวิดีโอ</a></footer>
@@ -75,7 +75,13 @@ get('choices').replaceChildren(...answers.map((a,j)=>{
 const option=document.createElement('button');option.textContent=a;
 option.onclick=()=>{const ok=j===correct;get('feedback').style.color=ok?'#126839':'#a53c02';get('feedback').textContent=ok?'ถูกต้อง! '+reason:'ลองอีกครั้งนะ ลองดูว่าหลักฐานบอกอะไรเราได้บ้าง'};
 return option}));
+const action=get('closeBtn');
+action.textContent=i===0?'เริ่มเกมสืบหาหลักฐาน →':'กลับเมนูกิจกรรม';
+action.onclick=()=>{
+  modal.close();
+  if(i===0) location.href='Activity4-1.html';
+};
 modal.showModal()
 }});
-get('closeBtn').onclick=()=>modal.close()
+
 </script></html>
