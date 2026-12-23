@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>กองข้าวแบ่งปัน ผูกสัมพันธ์ชุมชน</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&amp;display=swap">
   <style>
     * {
       box-sizing: border-box
@@ -15,7 +15,7 @@
       margin: 0;
       background: #ecf7f8;
       color: #203238;
-      font: 16px/1.7 "Prompt", "Leelawadee UI", Tahoma, sans-serif
+      font: 16px/1.7 "Bai Jamjuree","Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif
     }
 
     body.lesson-open {
@@ -344,7 +344,22 @@
       margin: 0;
       text-align: center;
     }
-  </style>
+  
+body,body.lesson-open{background:linear-gradient(#a4dff7,#608291 86%) fixed;color:#172539;min-height:100svh}
+main{width:min(92%,118svh,1280px);padding:2.2svh 0 1svh;font-size:clamp(14px,1.88svh,21px)}
+.lesson-header{line-height:1.4;margin-bottom:2.2svh}
+.lesson-header .series{font-size:1.38em;margin:0;font-weight:700}
+.lesson-header h1{font-size:2.05em;color:#c90046;font-weight:700;margin:.09em 0;outline:none}
+.lesson-description{font-size:1.17em;font-weight:600}
+.video{border:clamp(3px,.5svh,6px) solid white;border-radius:1.5em}
+iframe{display:block}
+.lesson-nav{margin:2.6svh 0 1svh}
+.lesson-nav a{justify-content:center;border-radius:.65em;background:white;color:#151c24;font-size:1.14em;min-width:9em;box-shadow:0 .2em .7em #18354430;transition:transform .2s}
+.lesson-nav a.game-link{background:#c90046;color:white}
+.lesson-nav a:hover{transform:translateY(-3px)}
+.video-help{color:white;font-size:max(13px,.78em)}
+@media(max-width:600px){main{padding-top:7svh}.lesson-nav a{min-width:0;font-size:1em}.lesson-header h1{font-size:1.7em}}
+</style>
 
 </head>
 
@@ -358,9 +373,9 @@
     <div class="video" id="video"></div>
     <nav class="lesson-nav" aria-label="นำทางบทเรียน">
       <a href="index.html">← กลับหน้าหลัก</a>
-      <a class="game-link" href="pattayakrusea4-game1.html">เล่นเกมกัน →</a>
+      <a class="game-link" href="pattayakrusea4-1.html">เล่นเกมกัน →</a>
     </nav>
-    <p class="video-help">หากวิดีโอไม่เล่น <a href="https://www.youtube.com/embed/w-uds7Aj3PA" target="_blank"
+    <p class="video-help">หากวิดีโอไม่เล่น <a href="https://www.youtube.com/watch?v=w-uds7Aj3PA" target="_blank"
         rel="noopener">รับชมบน
         YouTube</a></p>
   </main>
@@ -421,7 +436,7 @@
       narration.onerror = () => {
         if (id !== attempt) return;
         attempt++;
-        finish('เปิดไฟล์เสียงไม่ได้ กรุณาตรวจสอบตำแหน่งไฟล์ MP3');
+        finish('อ่านบทนำแล้วกดเข้าสู่บทเรียนได้เลย');listen.hidden=true;
       };
       timer = setTimeout(() => {
         if (id !== attempt) return;
@@ -467,7 +482,7 @@
       main.hidden = false;
       document.body.classList.add('lesson-open');
       const frame = document.createElement('iframe');
-      frame.title = 'วิดีโอประเพณีกินเจจาก YouTube';
+      frame.title = 'วิดีโอประเพณีกองข้าวนาเกลือจาก YouTube';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
@@ -476,8 +491,8 @@
       main.querySelector('h1').focus();
     });
 
-    dialog.showModal();
-    playIntro();
+    if(location.hash==='#video') enter.click();
+    else {dialog.showModal(); playIntro();}
   </script>
 </body>
 
