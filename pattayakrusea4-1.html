@@ -30,7 +30,7 @@ a{display:inline-block;text-decoration:none;color:#111;background:white;border-r
 dialog{width:min(92vw,490px);border:none;border-radius:22px;color:#172539;padding:26px;font-size:18px}
 dialog::backdrop{background:#102938aa}
 dialog button{display:block;width:100%;padding:12px;margin-top:10px;background:#eaf4fc;color:#19365a;border-radius:12px}
-dialog button:last-child{background:#203e55;color:white}
+dialog #closeBtn{background:#203e55;color:white}
 dialog h2{margin-top:0}
 #feedback{font-weight:600}
 @media(max-width:1050px),(max-height:630px){main{width:min(94%,780px);font-size:clamp(13px,2.2vw,17px);padding:2em 0}section{grid-template-columns:repeat(2,1fr);gap:1em}header{height:auto;margin-bottom:2em}footer{margin-top:2em;text-align:center}}
@@ -38,6 +38,10 @@ dialog h2{margin-top:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}article:hover{transform:none}}
 article{min-width:0}article button{min-height:44px}dialog{font-family:inherit}
 @media(prefers-reduced-motion:no-preference){article{animation:appear .38s backwards}article:nth-child(2){animation-delay:.07s}article:nth-child(3){animation-delay:.14s}article:nth-child(4){animation-delay:.21s}@keyframes appear{from{opacity:0;transform:translateY(12px)}}}
+dialog[data-activity="3"] #closeBtn{background:#214dcb;font-weight:700}
+dialog[data-activity="4"] #closeBtn{background:#8020be;font-weight:700}
+dialog .dismiss{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;margin:0;padding:0;font-size:24px;line-height:1}
+dialog h2{padding-inline:20px}
 </style>
 <main>
 <header><strong>แผนการเรียนรู้ที่ 11</strong><h1>สืบค้นประเพณี</h1><p>กล่องปริศนากองข้าว ไขเรื่องเล่าชาวนาเกลือ</p></header>
@@ -53,10 +57,10 @@ article{min-width:0}article button{min-height:44px}dialog{font-family:inherit}
 </section>
 <footer><a href="pattayakrusea4.html#video">← กลับหน้าวิดีโอ</a></footer>
 </main>
-<dialog aria-labelledby="title"><h2 id="title"></h2><p id="question"></p><div id="choices"></div><p id="feedback" aria-live="polite"></p><button id="closeBtn">กลับเมนูกิจกรรม</button></dialog>
+<dialog aria-labelledby="title"><button class="dismiss" aria-label="ปิดหน้าต่าง" onclick="this.closest('dialog').close()">×</button><h2 id="title"></h2><p id="question"></p><div id="choices"></div><p id="feedback" aria-live="polite"></p><button id="closeBtn">กลับเมนูกิจกรรม</button></dialog>
 <script>
 // ใส่ชื่อไฟล์กิจกรรมตามลำดับเพื่อเปิดหน้าแยกแทนคำถามในตัว
-const links=['','Activity4-2.html','',''];
+const links=['','Activity4-2.html','Activity4-3.html','Activity4-4.html'];
 const tasks=[
 ['เมื่อพบภาพเก่าในกล่องของคุณปู่ เราควรเริ่มสืบค้นอย่างไร',['สังเกตคน สิ่งของ และสถานที่ในภาพ','เดาว่าเป็นงานอะไรจากสีของภาพ'],0,'สิ่งที่มองเห็นในภาพช่วยให้เราตั้งคำถามต่อได้'],
 ['อยากรู้ว่าชาวนาเกลือเตรียมอะไรในพิธีกองข้าว ควรเลือกหลักฐานชุดใด',['ภาพอาหารจากร้านดัง','ภาพวันงานและคำบอกเล่าของคนที่ร่วมพิธี'],1,'ทั้งภาพวันงานและผู้ร่วมพิธีให้ข้อมูลที่เกี่ยวข้องโดยตรง'],
@@ -68,7 +72,7 @@ document.querySelectorAll('article button').forEach((b,i)=>{
 const name=b.closest('article').querySelector('h2').textContent;
 b.setAttribute('aria-label','เริ่มภารกิจ '+name);
 b.onclick=()=>{
-if(links[i]){location.href=links[i];return}
+if(i===1){location.href=links[i];return}
 const [q,answers,correct,reason]=tasks[i];
 get('title').textContent=name;get('question').textContent=q;get('feedback').textContent='';
 get('choices').replaceChildren(...answers.map((a,j)=>{
@@ -76,10 +80,11 @@ const option=document.createElement('button');option.textContent=a;
 option.onclick=()=>{const ok=j===correct;get('feedback').style.color=ok?'#126839':'#a53c02';get('feedback').textContent=ok?'ถูกต้อง! '+reason:'ลองอีกครั้งนะ ลองดูว่าหลักฐานบอกอะไรเราได้บ้าง'};
 return option}));
 const action=get('closeBtn');
-action.textContent=i===0?'เริ่มเกมสืบหาหลักฐาน →':'กลับเมนูกิจกรรม';
+action.textContent=['เริ่มเกมสืบหาหลักฐาน →','','เปิดแฟ้ม ไขความจริงกองข้าว →','สร้างสมุดภาพ เล่าเรื่องชุมชน →'][i];
+modal.dataset.activity=i+1;
 action.onclick=()=>{
   modal.close();
-  if(i===0) location.href='Activity4-1.html';
+  location.href=links[i]||'Activity4-1.html';
 };
 modal.showModal()
 }});
